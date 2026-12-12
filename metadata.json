@@ -1,0 +1,6 @@
+{
+  "name": "Navodaya Academic Ledger & Marksheet Studio",
+  "description": "CBSE / NVS report card generator, PDF exporter, teacher record management, and historical student performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

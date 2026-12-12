@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Teacher or administrator role record without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["pending", "teacher", "admin"]
+        },
+        "assignedClass": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "assignedSection": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "assignedClass", "assignedSection", "createdAt", "updatedAt"]
+    },
+    "TeacherInvite": {
+      "title": "TeacherInvite",
+      "description": "Administrator-created class teacher allotment awaiting or linked to Google sign-in.",
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher"]
+        },
+        "assignedClass": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "assignedSection": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "status": {
+          "type": "string",
+          "enum": ["invited", "claimed"]
+        },
+        "claimedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "inviteId",
+        "email",
+        "displayName",
+        "role",
+        "assignedClass",
+        "assignedSection",
+        "status",
+        "claimedBy",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing user email address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Explicit administrator access record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Official school header, affiliation codes, and contact metadata for generated marksheets.",
+      "type": "object",
+      "properties": {
+        "affiliationNo": { "type": "string", "maxLength": 32 },
+        "schoolCode": { "type": "string", "maxLength": 32 },
+        "samitiHeader": { "type": "string", "maxLength": 240 },
+        "schoolNameHi": { "type": "string", "maxLength": 160 },
+        "addressHi": { "type": "string", "maxLength": 200 },
+        "schoolNameEn": { "type": "string", "maxLength": 160 },
+        "addressEn": { "type": "string", "maxLength": 200 },
+        "website": { "type": "string", "maxLength": 200 },
+        "email": { "type": "string", "maxLength": 160 },
+        "defaultSession": { "type": "string", "maxLength": 16 },
+        "isPmShri": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "affiliationNo",
+        "schoolCode",
+        "samitiHeader",
+        "schoolNameHi",
+        "addressHi",
+        "schoolNameEn",
+        "addressEn",
+        "website",
+        "email",
+        "defaultSession",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Master student profile persisted across academic sessions.",
+      "type": "object",
+      "properties": {
+        "rollNo": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "apaarId": { "type": "string", "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 24 },
+        "gender": { "type": "string", "enum": ["", "Male", "Female"] },
+        "area": { "type": "string", "enum": ["", "RURAL", "URBAN"] },
+        "category": { "type": "string", "enum": ["", "GEN", "OBC", "SC", "ST"] },
+        "bloodGroup": { "type": "string", "maxLength": 16 },
+        "contactNo": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 220 },
+        "houseName": { "type": "string", "maxLength": 40 },
+        "currentClass": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "wing": { "type": "string", "enum": ["middle", "secondary", "senior_secondary"] },
+        "stream": { "type": "string", "maxLength": 32 },
+        "photoDataUrl": { "type": "string", "maxLength": 160000 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rollNo",
+        "apaarId",
+        "studentName",
+        "motherName",
+        "fatherName",
+        "dob",
+        "houseName",
+        "currentClass",
+        "section",
+        "photoDataUrl",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarksheetRecord": {
+      "title": "MarksheetRecord",
+      "description": "Complete annual CBSE/NVS report card across Middle (VI-VIII), Secondary (IX-X), and Sr. Secondary (XI-XII) wings.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicSession": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "wing": { "type": "string", "enum": ["middle", "secondary", "senior_secondary"] },
+        "stream": { "type": "string", "maxLength": 32 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "rollNo": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "apaarId": { "type": "string", "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 24 },
+        "gender": { "type": "string", "enum": ["", "Male", "Female"] },
+        "area": { "type": "string", "enum": ["", "RURAL", "URBAN"] },
+        "category": { "type": "string", "enum": ["", "GEN", "OBC", "SC", "ST"] },
+        "bloodGroup": { "type": "string", "maxLength": 16 },
+        "contactNo": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 220 },
+        "houseName": { "type": "string", "maxLength": 40 },
+        "photoDataUrl": { "type": "string", "maxLength": 160000 },
+        "scholasticSubjects": { "type": "array" },
+        "activitySubjects": { "type": "array" },
+        "coScholastic": { "type": "object" },
+        "wingExtras": { "type": "object" },
+        "outstandingAchievement": { "type": "string", "maxLength": 400 },
+        "resultText": { "type": "string", "maxLength": 120 },
+        "issueDate": { "type": "string", "maxLength": 24 },
+        "attendance": { "type": "object" },
+        "maxMarks": { "type": "number" },
+        "obtainedMarks": { "type": "number" },
+        "overallPercentage": { "type": "number" },
+        "overallGrade": { "type": "string", "maxLength": 8 },
+        "teacherSignatureUrl": { "type": "string", "maxLength": 120000 },
+        "principalSignatureUrl": { "type": "string", "maxLength": 120000 },
+        "status": { "type": "string", "enum": ["draft", "finalized"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentId",
+        "academicSession",
+        "className",
+        "section",
+        "rollNo",
+        "apaarId",
+        "studentName",
+        "motherName",
+        "fatherName",
+        "dob",
+        "houseName",
+        "photoDataUrl",
+        "scholasticSubjects",
+        "activitySubjects",
+        "coScholastic",
+        "outstandingAchievement",
+        "resultText",
+        "issueDate",
+        "attendance",
+        "maxMarks",
+        "obtainedMarks",
+        "overallPercentage",
+        "overallGrade",
+        "teacherSignatureUrl",
+        "principalSignatureUrl",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CertificateVerification": {
+      "title": "CertificateVerification",
+      "description": "Publicly verifiable non-PII certificate digest and academic summary keyed by marksheet ID.",
+      "type": "object",
+      "properties": {
+        "certId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rollNo": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "academicSession": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "maxMarks": { "type": "number" },
+        "obtainedMarks": { "type": "number" },
+        "overallGrade": { "type": "string", "maxLength": 8 },
+        "digest": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "finalized"] },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "certId",
+        "rollNo",
+        "academicSession",
+        "className",
+        "section",
+        "maxMarks",
+        "obtainedMarks",
+        "overallGrade",
+        "digest",
+        "status",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Teacher and admin user profiles without PII."
+    },
+    "/teacher_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/TeacherInvite" },
+      "description": "Administrator-provisioned class teacher email invitations and class allotments."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII (email address) restricted to owner and admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Administrator role grants."
+    },
+    "/school_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "School template metadata and branding."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Master student profiles."
+    },
+    "/marksheets/{marksheetId}": {
+      "schema": { "$ref": "#/entities/MarksheetRecord" },
+      "description": "Generated academic session report cards."
+    },
+    "/certificate_verifications/{certId}": {
+      "schema": { "$ref": "#/entities/CertificateVerification" },
+      "description": "Non-PII certificate verification digests for QR code lookup."
+    }
+  }
+}
